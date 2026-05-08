@@ -1,13 +1,24 @@
-# Cloudflare Pages configuration
+# Cloudflare Worker — serves the SPA + proxies file downloads
+# Deploy with: npx wrangler deploy
 name = "nabees-uploader"
-compatibility_date = "2024-01-01"
+main = "worker/index.js"
+compatibility_date = "2024-09-23"
 
-[site]
-bucket = "./dist"
+# Static assets (built SPA from `npm run build`)
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
 
-# Build configuration
-[build]
-command = "npm run build"
+# Custom domain routing — uncomment after first deploy & DNS setup
+# [[routes]]
+# pattern = "nabees.online"
+# custom_domain = true
+#
+# [[routes]]
+# pattern = "www.nabees.online"
+# custom_domain = true
 
-# Environment variables can be set in Cloudflare dashboard
-# or via wrangler CLI
+# Observability (logs in Cloudflare dashboard)
+[observability]
+enabled = true
