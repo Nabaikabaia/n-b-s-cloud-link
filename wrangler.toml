@@ -1,6 +1,6 @@
 # Cloudflare Worker — serves the SPA + proxies file downloads
 # Deploy with: npx wrangler deploy
-name = "nabees-uploader"
+name = "cdn"
 main = "worker/index.js"
 compatibility_date = "2024-09-23"
 
